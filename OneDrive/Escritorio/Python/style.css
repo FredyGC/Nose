@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f7fe;
+  overflow: hidden;
+}
+
+.background-pattern {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,200,255,.15), transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(200,220,255,.15), transparent 20%);
+  z-index: -1;
+}
+
+.card {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.08);
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg,#ff7eb3,#ff758c,#ff7eb3);
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 16px 36px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#si {
+  background: linear-gradient(135deg,#43e97b,#38f9d7);
+  color: white;
+}
+
+#si:hover {
+  transform: translateY(-5px);
+}
+
+#no {
+  background: linear-gradient(135deg,#ff7eb3,#ff758c);
+  color: white;
+  position: relative;
+}
+
+.floating-heart {
+  position: absolute;
+  animation: float 8s linear infinite;
+  opacity: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: .7; }
+  90% { opacity: .7; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+.special-message {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(67,233,123,.15);
+  font-size: 1.1rem;
+}
+
+/* Pantalla final */
+#pantalla-final {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff7eb3, #43e97b);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 9999;
+}
+
+#pantalla-final h1 {
+  color: white;
+  font-size: 2.5rem;
+  padding: 20px;
+  animation: zoomIn 0.5s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
